@@ -62,20 +62,29 @@ export async function GET(req: NextRequest) {
   const cleanSlug = rawSlug.replace(/^\/+/, '');
 
   const supabase = await createClient();
+  const authSupabase = await createAuthClient();
+  const { data: { user: currentUser } } = await authSupabase.auth.getUser().catch(() => ({ data: { user: null } }));
+
   let { data, error } = await supabase
     .from('discord_comments')
-    .select('id, slug, parent_id, discord_id, discord_username, discord_avatar, body, created_at')
+    .select('id, slug, parent_id, tag, is_hidden, discord_id, discord_username, discord_avatar, body, created_at')
     .in('slug', [cleanSlug, `/${cleanSlug}`])
+    .eq('is_hidden', false)
     .order('created_at', { ascending: false });
 
-  // Graceful fallback if parent_id column hasn't been migrated yet
+  // Graceful fallback if parent_id / tag / is_hidden columns haven't been migrated yet
   if (error?.code === '42703') {
     const fallback = await supabase
       .from('discord_comments')
       .select('id, slug, discord_id, discord_username, discord_avatar, body, created_at')
       .in('slug', [cleanSlug, `/${cleanSlug}`])
       .order('created_at', { ascending: false });
-    data = (fallback.data ?? []).map((row: Record<string, unknown>) => ({ ...row, parent_id: null })) as typeof data;
+    data = (fallback.data ?? []).map((row: Record<string, unknown>) => ({
+      ...row,
+      parent_id: null,
+      tag: 'discussion',
+      is_hidden: false,
+    })) as typeof data;
     error = fallback.error;
   }
 
@@ -84,14 +93,57 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'DB error' }, { status: 500 });
   }
 
+  const commentIds = (data ?? []).map((r: { id: string }) => r.id);
+  const discordIds = Array.from(new Set((data ?? []).map((r: { discord_id: string }) => r.discord_id).filter(Boolean)));
+  const voteCounts = new Map<string, number>();
+  const userVotedIds = new Set<string>();
+  const originSiteMap = new Map<string, string>();
+
+  if (discordIds.length > 0) {
+    try {
+      const { data: profiles } = await supabase
+        .from('public_profiles')
+        .select('discord_id, origin_site')
+        .in('discord_id', discordIds);
+      for (const p of profiles ?? []) {
+        if (p.discord_id && p.origin_site) {
+          originSiteMap.set(p.discord_id, p.origin_site);
+        }
+      }
+    } catch {
+      /* origin_site may not be migrated yet */
+    }
+  }
+
+  if (commentIds.length > 0) {
+    try {
+      const { data: votes } = await supabase
+        .from('comment_votes')
+        .select('comment_id, user_id')
+        .in('comment_id', commentIds);
+      for (const v of votes ?? []) {
+        voteCounts.set(v.comment_id, (voteCounts.get(v.comment_id) ?? 0) + 1);
+        if (currentUser?.id && v.user_id === currentUser.id) {
+          userVotedIds.add(v.comment_id);
+        }
+      }
+    } catch {
+      /* comment_votes may not be migrated yet */
+    }
+  }
+
   // Map DB column names to the camelCase the frontend expects
   const comments = (data ?? []).map((row: any) => ({
     id: row.id,
     slug: row.slug,
     parentId: row.parent_id ?? null,
+    tag: row.tag ?? 'discussion',
+    upvotes: voteCounts.get(row.id) ?? 0,
+    userVoted: userVotedIds.has(row.id),
     discordId: row.discord_id,
     discordUsername: row.discord_username,
     discordAvatar: row.discord_avatar,
+    originSite: originSiteMap.get(row.discord_id) ?? null,
     body: row.body,
     createdAt: row.created_at,
   }));
@@ -111,6 +163,7 @@ export async function POST(req: NextRequest) {
     guestName?: string;
     parentId?: string | null;
     replyToUsername?: string;
+    tag?: 'source' | 'context' | 'question' | 'discussion';
   };
   try {
     body = await req.json();
@@ -119,6 +172,9 @@ export async function POST(req: NextRequest) {
   }
 
   const { slug: rawSlug, body: text, articleTitle, parentId, replyToUsername } = body;
+  const tag = ['source', 'context', 'question', 'discussion'].includes(body.tag ?? '')
+    ? (body.tag as 'source' | 'context' | 'question' | 'discussion')
+    : 'discussion';
 
   if (!rawSlug || typeof rawSlug !== 'string') {
     return NextResponse.json({ error: 'Missing slug' }, { status: 400 });
@@ -183,10 +239,17 @@ export async function POST(req: NextRequest) {
 
   const supabase = authSupabase;
 
-  // ── Sync public_profiles (best-effort; never blocks commenting) ───────────
+  // ── Sync public_profiles (best-effort; preserves original origin_site) ─────
   try {
+    const { siteDomain } = resolveSiteContext(req);
     const hashSeed = user.email ? user.email.toLowerCase() : user.id;
     const userHash = crypto.createHash('sha256').update(hashSeed).digest('hex');
+    const { data: existingProfile } = await supabase
+      .from('public_profiles')
+      .select('id, origin_site')
+      .eq('user_hash', userHash)
+      .maybeSingle();
+
     await supabase.from('public_profiles').upsert(
       {
         user_hash: userHash,
@@ -198,6 +261,8 @@ export async function POST(req: NextRequest) {
         primary_provider: 'discord',
         discord_id: commenterId,
         discord_username: commenterName,
+        origin_site: existingProfile?.origin_site ?? siteDomain,
+        role: 'contributor',
       },
       { onConflict: 'user_hash' },
     );
@@ -231,15 +296,16 @@ export async function POST(req: NextRequest) {
     .insert({
       slug,
       ...(cleanParentId ? { parent_id: cleanParentId } : {}),
+      tag,
       discord_id: commenterId,
       discord_username: commenterName,
       discord_avatar: commenterAvatar,
       body: text.trim(),
     })
-    .select('id, slug, parent_id, discord_id, discord_username, discord_avatar, body, created_at')
+    .select('id, slug, parent_id, tag, discord_id, discord_username, discord_avatar, body, created_at')
     .single();
 
-  // Graceful fallback if parent_id column hasn't been migrated yet
+  // Graceful fallback if parent_id / tag columns haven't been migrated yet
   if (insertError?.code === '42703') {
     const fallback = await supabase
       .from('discord_comments')
@@ -252,7 +318,7 @@ export async function POST(req: NextRequest) {
       })
       .select('id, slug, discord_id, discord_username, discord_avatar, body, created_at')
       .single();
-    inserted = fallback.data ? { ...fallback.data, parent_id: null } : null;
+    inserted = fallback.data ? { ...fallback.data, parent_id: null, tag } : null;
     insertError = fallback.error;
   }
 
@@ -273,6 +339,9 @@ export async function POST(req: NextRequest) {
     id: inserted.id,
     slug: inserted.slug,
     parentId: inserted.parent_id ?? cleanParentId ?? null,
+    tag: inserted.tag ?? tag,
+    upvotes: 0,
+    userVoted: false,
     discordId: inserted.discord_id,
     discordUsername: inserted.discord_username,
     discordAvatar: inserted.discord_avatar,
@@ -387,13 +456,19 @@ export async function POST(req: NextRequest) {
       const prefix = sectionPath ? `[${siteDomain}/${sectionPath}] ` : `[${siteDomain}] `;
       const threadTitle = `${prefix}${rawTitle}`.slice(0, 100);
 
+      const TAG_LABELS: Record<string, string> = {
+        source: '🔗 Primary Source',
+        context: '⚖️ Context',
+        question: '❓ Question',
+        discussion: '💬 Discussion',
+      };
       const buildPayload = (isNewThread: boolean): Record<string, unknown> => ({
         username: `${commenterName} · ${siteDomain}`,
         avatar_url: commenterAvatar || undefined,
         ...(isNewThread ? { thread_name: threadTitle } : {}),
         embeds: [
           {
-            color: 0x5865f2,
+            color: tag === 'source' ? 0x10b981 : tag === 'context' ? 0xf59e0b : tag === 'question' ? 0x3b82f6 : 0x5865f2,
             title: isNewThread ? rawTitle.slice(0, 256) : undefined,
             url: isNewThread ? articleUrl : undefined,
             author: {
@@ -403,6 +478,9 @@ export async function POST(req: NextRequest) {
             },
             description: discordBody,
             fields: [
+              ...(tag !== 'discussion'
+                ? [{ name: '🏷️ Type', value: TAG_LABELS[tag] ?? tag, inline: true }]
+                : []),
               ...(replyToUsername
                 ? [{ name: '↩️ Replying to', value: `@${replyToUsername}`, inline: true }]
                 : []),
@@ -468,4 +546,42 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json({ comment, discordSynced, discordThreadId }, { status: 201 });
+}
+
+// ── DELETE /api/discord/comments?id=<commentId> ───────────────────────────────
+export async function DELETE(req: NextRequest) {
+  const commentId = req.nextUrl.searchParams.get('id')?.trim();
+  if (!commentId) {
+    return NextResponse.json({ error: 'Missing comment id' }, { status: 400 });
+  }
+
+  const authSupabase = await createAuthClient();
+  const { data: { user } } = await authSupabase.auth.getUser();
+  if (!user?.id || user.is_anonymous) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const discordIdentity = user.identities?.find((id: { provider?: string }) => id.provider === 'discord');
+  const identityData = (discordIdentity?.identity_data ?? {}) as { provider_id?: string; sub?: string };
+  const commenterId = identityData.provider_id ?? identityData.sub ?? user.id;
+
+  const { data: existing } = await authSupabase
+    .from('discord_comments')
+    .select('id, discord_id')
+    .eq('id', commentId)
+    .maybeSingle();
+
+  if (!existing) {
+    return NextResponse.json({ error: 'Comment not found' }, { status: 404 });
+  }
+  if (existing.discord_id !== commenterId) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
+  const { error } = await authSupabase.from('discord_comments').delete().eq('id', commentId);
+  if (error) {
+    return NextResponse.json({ error: 'Failed to delete comment' }, { status: 500 });
+  }
+
+  return NextResponse.json({ deleted: true });
 }

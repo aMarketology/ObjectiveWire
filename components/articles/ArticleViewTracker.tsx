@@ -87,19 +87,79 @@ export default function ArticleViewTracker({ slug, title, url, image, category, 
     recordLocal({ slug, title, url, image, category, tags, ts: Date.now(), scrollDepth: 0, dwellMs: 0 });
 
     // Server mirror only when signed in
-    let arcTimer: ReturnType<typeof setTimeout> | null = null;
+    const awardedSections = new Set<string>();
+    const sectionTimers = new Map<string, ReturnType<typeof setTimeout>>();
+    let awarded75 = false;
+    let deepReadInterval: ReturnType<typeof setInterval> | null = null;
+    let observer: IntersectionObserver | null = null;
+
     if (isLoggedIn) {
       track({ slug, title, url, image, category });
-      // Award +2 ARC after 10s of active page view (anti-bounce dwell guard)
-      arcTimer = setTimeout(() => {
-        if (!document.hidden) {
+
+      // +2 XP per section read (requires 2.5s visible in viewport so fast-scrolling doesn't farm XP)
+      if (typeof IntersectionObserver !== 'undefined') {
+        const targets = Array.from(document.querySelectorAll('article h2, article section[id]'));
+        observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const el = entry.target as HTMLElement;
+              const secId =
+                el.id ||
+                (el.textContent ?? '')
+                  .trim()
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, '-')
+                  .slice(0, 48);
+              if (!secId || awardedSections.has(secId)) continue;
+
+              if (entry.isIntersecting) {
+                if (!sectionTimers.has(secId)) {
+                  const t = setTimeout(() => {
+                    sectionTimers.delete(secId);
+                    if (!document.hidden && !awardedSections.has(secId)) {
+                      awardedSections.add(secId);
+                      fetch('/api/arc', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ slug, eventType: 'section', sectionId: secId }),
+                      }).catch(() => {});
+                    }
+                  }, 2_500);
+                  sectionTimers.set(secId, t);
+                }
+              } else {
+                const pending = sectionTimers.get(secId);
+                if (pending) {
+                  clearTimeout(pending);
+                  sectionTimers.delete(secId);
+                }
+              }
+            }
+          },
+          { threshold: 0.4 },
+        );
+        targets.forEach((el) => observer?.observe(el));
+      }
+
+      // +20 XP for reading 75%+ of the article (requires >= 75% scroll AND >= 20s active dwell)
+      deepReadInterval = setInterval(() => {
+        if (awarded75 || document.hidden) return;
+        const totalDwell =
+          dwellMsRef.current + (lastVisibleTs.current ? Date.now() - lastVisibleTs.current : 0);
+        if (maxScrollRef.current >= 0.75 && totalDwell >= 20_000) {
+          awarded75 = true;
           fetch('/api/arc', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ slug }),
+            body: JSON.stringify({
+              slug,
+              eventType: 'article_75',
+              scrollDepth: maxScrollRef.current,
+              dwellMs: totalDwell,
+            }),
           }).catch(() => {});
         }
-      }, 10_000);
+      }, 2_000);
     }
 
     // ── Dwell timer ────────────────────────────────────────────────────────
@@ -152,7 +212,10 @@ export default function ArticleViewTracker({ slug, title, url, image, category, 
     window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
-      if (arcTimer) clearTimeout(arcTimer);
+      sectionTimers.forEach((t) => clearTimeout(t));
+      sectionTimers.clear();
+      if (deepReadInterval) clearInterval(deepReadInterval);
+      if (observer) observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('scroll', onScroll);
       pauseDwell();

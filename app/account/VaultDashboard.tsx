@@ -131,7 +131,10 @@ export default function VaultDashboard() {
   const [notifications, setNotifications] = useState<NotificationEntry[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [arcScore, setArcScore]       = useState(0);
-  const [arcTierLabel, setArcTierLabel] = useState('Reader');
+  const [arcTierLabel, setArcTierLabel] = useState('Observer');
+  const [prestigeCount, setPrestigeCount] = useState(0);
+  const [seasonalBadges, setSeasonalBadges] = useState<string[]>([]);
+  const [seasonLabel, setSeasonLabel] = useState('Current Season');
   const [vaultLoading, setVaultLoading] = useState(true);
 
   // Profile editing
@@ -214,6 +217,9 @@ export default function VaultDashboard() {
         if (!data) return;
         setArcScore(data.arcScore ?? 0);
         if (data.tier?.label) setArcTierLabel(data.tier.label);
+        setPrestigeCount(data.prestigeCount ?? 0);
+        setSeasonalBadges(data.seasonalBadges ?? []);
+        if (data.season?.label) setSeasonLabel(data.season.label);
       })
       .catch(() => {});
   }, [authReady]);
@@ -357,9 +363,28 @@ export default function VaultDashboard() {
       </p>
 
       {/* ══════════════════════════════════════════════════════════════════
+          ARC SCORE & SEASONAL PRESTIGE (Above Identity Card)
+          ══════════════════════════════════════════════════════════════════ */}
+      <section className="mb-6">
+        <ArcScoreCard
+          score={arcScore}
+          tierLabel={arcTierLabel}
+          prestigeCount={prestigeCount}
+          seasonalBadges={seasonalBadges}
+          seasonLabel={seasonLabel}
+          onPrestigeSuccess={(next) => {
+            setArcScore(next.arcScore);
+            setPrestigeCount(next.prestigeCount);
+            setSeasonalBadges(next.seasonalBadges);
+            setArcTierLabel('Observer');
+          }}
+        />
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
           IDENTITY CARD
           ══════════════════════════════════════════════════════════════════ */}
-      <section className="flex items-center gap-5 mb-8 p-5 border-2 border-black bg-gradient-to-br from-white to-gray-50">
+      <section className="flex items-center gap-5 mb-8 p-5 border-2 border-black bg-white text-gray-900">
         {profile?.avatar_url ? (
           <Image
             src={profile.avatar_url}
@@ -377,17 +402,17 @@ export default function VaultDashboard() {
           <p className="font-black text-gray-900 text-lg font-serif truncate">
             {profile?.display_name || user?.email}
           </p>
-          <p className="text-xs text-gray-400 font-mono truncate">{user?.email}</p>
+          <p className="text-xs text-gray-700 font-mono truncate">{user?.email}</p>
           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-            <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 bg-gray-100 text-gray-500">
+            <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 bg-gray-100 text-gray-800 border border-gray-300">
               via {provider}
             </span>
             {profile?.username && (
-              <Link href={`/profile/${profile.username}`} className="text-[10px] font-bold text-black hover:underline tracking-wide uppercase">
+              <Link href={`/u/${profile.username}`} className="text-[10px] font-bold text-[#5865F2] hover:underline tracking-wide uppercase">
                 @{profile.username}
               </Link>
             )}
-            <span className="text-[10px] text-gray-400">
+            <span className="text-[11px] font-medium text-gray-700">
               Member since {user?.created_at
                 ? new Date(user.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
                 : '—'}
@@ -428,9 +453,6 @@ export default function VaultDashboard() {
           ══════════════════════════════════════════════════════════════════ */}
       {tab === 'overview' && (
         <div className="space-y-10">
-
-          {/* Rotten-Tomatoes-style ARC Audience Score */}
-          <ArcScoreCard score={arcScore} tierLabel={arcTierLabel} />
 
           {/* Stats Grid */}
           {vaultLoading ? (

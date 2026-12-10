@@ -21,6 +21,13 @@ export async function GET() {
   }
 
   const userHash = await sha256hex(user.email);
+  const discordIdentity = user.identities?.find((id: { provider?: string }) => id.provider === 'discord');
+  const discordProviderId =
+    (discordIdentity?.identity_data as { provider_id?: string; sub?: string } | undefined)?.provider_id
+    ?? (discordIdentity?.identity_data as { sub?: string } | undefined)?.sub
+    ?? (user.user_metadata?.provider_id as string | undefined)
+    ?? (user.user_metadata?.sub as string | undefined);
+  const commentIdMatches = Array.from(new Set([discordProviderId, user.id].filter(Boolean) as string[]));
 
   // Parallel fetch all engagement data
   const [likes, saves, views, comments] = await Promise.all([
@@ -45,7 +52,7 @@ export async function GET() {
     supabase
       .from('discord_comments')
       .select('id, slug, body, created_at')
-      .eq('discord_id', user.id)
+      .in('discord_id', commentIdMatches)
       .order('created_at', { ascending: false })
       .limit(50),
   ]);

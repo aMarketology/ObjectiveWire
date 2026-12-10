@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import ForwardModal from '@/components/engagement/ForwardModal';
 
 interface ScoreSummary {
   objectivePct: number | null;
@@ -8,6 +9,8 @@ interface ScoreSummary {
   objectiveCount: number;
   needsContextCount: number;
   userVerdict: 'objective' | 'needs_context' | null;
+  quorumTarget?: number;
+  consensusStatus?: 'pending_quorum' | 'objective' | 'contested' | 'disputed';
 }
 
 export default function ObjectiveMeter({ slug }: { slug: string }) {
@@ -20,6 +23,8 @@ export default function ObjectiveMeter({ slug }: { slug: string }) {
     userVerdict: null,
   });
   const [busy, setBusy] = useState(false);
+  const [forwardOpen, setForwardOpen] = useState(false);
+  const [selectedQuote, setSelectedQuote] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     if (!cleanSlug) return;
@@ -109,12 +114,47 @@ export default function ObjectiveMeter({ slug }: { slug: string }) {
           >
             ⚠️ Needs Context {summary.needsContextCount > 0 ? `(${summary.needsContextCount})` : ''}
           </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const sel = typeof window !== 'undefined' ? window.getSelection()?.toString().trim() : '';
+              setSelectedQuote(sel ? sel.slice(0, 800) : undefined);
+              setForwardOpen(true);
+            }}
+            className="px-3 py-1.5 rounded-lg text-xs font-bold border border-gray-300 bg-gray-50 text-gray-800 hover:bg-gray-100 transition-colors"
+            title="Forward article or highlighted text to another member"
+          >
+            📤 Forward
+          </button>
         </div>
       </div>
 
       <div className="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
         <div className={`h-full ${barColor} transition-all duration-300`} style={{ width: barWidth }} />
       </div>
+
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        {summary.consensusStatus === 'objective' ? (
+          <span className="font-bold text-emerald-700">✅ Community Consensus: Objective</span>
+        ) : summary.consensusStatus === 'contested' ? (
+          <span className="font-bold text-amber-700">⚖️ Contested — Primary Sources Needed</span>
+        ) : summary.consensusStatus === 'disputed' ? (
+          <span className="font-bold text-red-700">⚠️ Disputed by Readers</span>
+        ) : (
+          <span className="text-gray-500">
+            Law of Averages Quorum: {summary.totalRatings}/{summary.quorumTarget ?? 10} ratings (ARC-weighted 1x–3x)
+          </span>
+        )}
+      </div>
+
+      <ForwardModal
+        open={forwardOpen}
+        onClose={() => setForwardOpen(false)}
+        articleSlug={cleanSlug}
+        quotedText={selectedQuote}
+        label={selectedQuote ? 'Forward Highlighted Quote' : 'Forward Article to Member'}
+      />
     </section>
   );
 }

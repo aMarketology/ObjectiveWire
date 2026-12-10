@@ -4,6 +4,13 @@
 
 ## Session Log � April 29, 2026
 
+## Split Site Calendars (Active)
+
+- **`.com` (`objectivewire.com` — Cars, Sports, World Cup, Creators, Tech):** [Docs/topics/topics-com.md](topics/topics-com.md)
+- **`.org` (`objectivewire.org` — Texas Investigations & Criminal Dockets):** [Docs/topics/topics-org.md](topics/topics-org.md)
+
+---
+
 ### Transparency and Trust Overhaul
 
 **Problem identified:** ObjectWire lacked visible editorial policies, named author credentials, ownership disclosure, and funding transparency � all factors that reduce credibility and hurt Google's E-E-A-T scoring on news sites.

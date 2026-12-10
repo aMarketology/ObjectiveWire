@@ -5,6 +5,7 @@ import RelatedArticles from '@/components/discovery/RelatedArticles';
 import ArticleFooter from '@/components/articles/ArticleFooter';
 import { HubBacklink } from '@/components/HubBacklink';
 import ArticleTOC from '@/components/articles/ArticleTOC';
+import SidebarMedia, { type SidebarMediaItem } from '@/components/articles/SidebarMedia';
 import BookFlipReader from '@/components/articles/BookFlipReader';
 import { Breadcrumb } from '@/components/nav/Breadcrumb';
 import type { BreadcrumbItem } from '@/components/nav/Breadcrumb';
@@ -86,6 +87,8 @@ export interface NewsArticleProps {
   publishedTime?: string;
   /** ISO-8601 modified timestamp — defaults to publishedTime in schema if omitted. */
   modifiedTime?: string;
+  /** Optional media items (YouTube, X/Twitter, TikTok, primary links) shown below the left TOC rail. */
+  sidebarMedia?: SidebarMediaItem[];
 }
 
 // =============================================================================
@@ -713,6 +716,7 @@ export function NewsArticle({
   url,
   breadcrumbs,
   faqItems,
+  sidebarMedia,
   moreFromHub,
   moreFromHubLabel,
   moreFromHubHref,
@@ -792,6 +796,7 @@ export function NewsArticle({
           <aside className="hidden lg:block">
             <div className="sticky top-6">
               <ArticleTOC />
+              <SidebarMedia items={sidebarMedia} />
             </div>
           </aside>
 

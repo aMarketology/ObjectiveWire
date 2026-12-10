@@ -21,6 +21,7 @@ const ANONYMOUS_COMMENTS = false;
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { createAuthBrowserClient } from '@/lib/supabase/client';
+import ForwardModal from '@/components/engagement/ForwardModal';
 import Image from 'next/image';
 
 interface MentionCandidate {
@@ -112,13 +113,26 @@ function renderCommentBody(body: string) {
   });
 }
 
+type CommentTag = 'discussion' | 'source' | 'context' | 'question';
+
+const COMMENT_TAGS: Record<CommentTag, { label: string; className: string }> = {
+  discussion: { label: '💬 Discussion', className: 'bg-gray-100 text-gray-700 border-gray-200' },
+  source:     { label: '🔗 Primary Source', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  context:    { label: '⚖️ Context', className: 'bg-amber-50 text-amber-800 border-amber-200' },
+  question:   { label: '❓ Question', className: 'bg-blue-50 text-blue-700 border-blue-200' },
+};
+
 interface Comment {
   id: string;
   slug: string;
   parentId?: string | null;
+  tag?: CommentTag;
+  upvotes?: number;
+  userVoted?: boolean;
   discordId: string;
   discordUsername: string;
   discordAvatar: string;
+  originSite?: string | null;
   body: string;
   createdAt: string;
 }
@@ -167,18 +181,29 @@ function timeAgo(iso: string): string {
 function CommentCard({
   comment,
   canReply,
+  isOwn,
   onReply,
+  onForward,
+  onUpvote,
+  onReport,
+  onDelete,
   isReply = false,
 }: {
   comment: Comment;
   canReply?: boolean;
+  isOwn?: boolean;
   onReply?: () => void;
+  onForward?: () => void;
+  onUpvote?: () => void;
+  onReport?: () => void;
+  onDelete?: () => void;
   isReply?: boolean;
 }) {
   const isGuest = comment.discordId.startsWith('guest_') || comment.discordId.startsWith('anon_');
   const isDiscord = !isGuest && comment.discordId.length > 10 && !comment.discordId.includes('@');
   const avatarSrc = comment.discordAvatar ||
     `https://ui-avatars.com/api/?name=${encodeURIComponent(comment.discordUsername)}&background=${isDiscord ? '5865F2' : isGuest ? '9ca3af' : '6366f1'}&color=fff&size=72`;
+  const tagMeta = COMMENT_TAGS[comment.tag ?? 'discussion'] ?? COMMENT_TAGS.discussion;
 
   return (
     <div className={`flex gap-3 ${isReply ? 'py-2.5' : 'py-4'}`}>
@@ -195,6 +220,16 @@ function CommentCard({
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline gap-2 mb-1 flex-wrap">
           <span className="font-semibold text-gray-900 dark:text-gray-100 text-sm">{comment.discordUsername}</span>
+          {comment.originSite && (
+            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700 border border-gray-200">
+              {comment.originSite}
+            </span>
+          )}
+          {comment.tag && comment.tag !== 'discussion' && (
+            <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full border ${tagMeta.className}`}>
+              {tagMeta.label}
+            </span>
+          )}
           {isDiscord ? (
             <span className="inline-flex items-center gap-0.5 text-[10px] text-[#5865F2] font-medium">
               <DiscordIcon className="w-3 h-3" /> Discord
@@ -207,19 +242,63 @@ function CommentCard({
             </span>
           )}
           <span className="text-xs text-gray-400">{timeAgo(comment.createdAt)}</span>
-          {canReply && onReply && (
-            <button
-              type="button"
-              onClick={onReply}
-              className="text-xs font-medium text-gray-400 hover:text-[#5865F2] transition-colors ml-1"
-            >
-              Reply
-            </button>
-          )}
         </div>
         <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed break-words">
           {renderCommentBody(comment.body)}
         </p>
+        <div className="flex items-center gap-3 mt-1.5 text-xs">
+          {onUpvote && (
+            <button
+              type="button"
+              onClick={onUpvote}
+              className={`inline-flex items-center gap-1 font-semibold px-1.5 py-0.5 rounded transition-colors ${
+                comment.userVoted
+                  ? 'bg-[#5865F2]/10 text-[#5865F2]'
+                  : 'text-gray-400 hover:text-gray-700'
+              }`}
+            >
+              ▲ {comment.upvotes ?? 0}
+            </button>
+          )}
+          {canReply && onReply && (
+            <button
+              type="button"
+              onClick={onReply}
+              className="font-medium text-gray-400 hover:text-[#5865F2] transition-colors"
+            >
+              Reply
+            </button>
+          )}
+          {onForward && (
+            <button
+              type="button"
+              onClick={onForward}
+              className="font-medium text-gray-400 hover:text-[#0A66C2] transition-colors"
+              title="Forward comment to another member"
+            >
+              📤 Forward
+            </button>
+          )}
+          {isOwn && onDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="font-medium text-gray-400 hover:text-red-600 transition-colors"
+            >
+              Delete
+            </button>
+          )}
+          {!isOwn && onReport && (
+            <button
+              type="button"
+              onClick={onReport}
+              className="font-medium text-gray-400 hover:text-amber-600 transition-colors"
+              title="Report comment"
+            >
+              🚩 Report
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -298,6 +377,15 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
   const [mentionTarget, setMentionTarget] = useState<'main' | 'reply'>('main');
   const [mentionCandidates, setMentionCandidates] = useState<MentionCandidate[]>([]);
 
+  // Forward comment modal state
+  const [forwardComment, setForwardComment] = useState<Comment | null>(null);
+
+  // Sort, intent tag, and highlight-to-quote state
+  const [sortBy, setSortBy] = useState<'top' | 'newest'>('top');
+  const [commentTag, setCommentTag] = useState<CommentTag>('discussion');
+  const [selectedQuote, setSelectedQuote] = useState('');
+  const [discordUid, setDiscordUid] = useState<string | null>(null);
+
   const hasMounted = useRef(false);
 
   // ── On mount: check Supabase session ─────────────────────────────────────
@@ -314,10 +402,13 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
     }
 
     const supabase = createAuthBrowserClient();
-    const mapSupabaseUser = (u: { id: string; is_anonymous?: boolean; app_metadata?: Record<string, unknown>; user_metadata?: Record<string, any>; email?: string; identities?: Array<{ provider?: string }> } | null | undefined) => {
+    const mapSupabaseUser = (u: { id: string; is_anonymous?: boolean; app_metadata?: Record<string, unknown>; user_metadata?: Record<string, any>; email?: string; identities?: Array<{ provider?: string; identity_data?: Record<string, unknown> }> } | null | undefined) => {
       if (!u || u.is_anonymous) return null;
       const provider = (u.app_metadata?.provider as string) ?? 'google';
       const hasDiscord = provider === 'discord' || Boolean(u.identities?.some((id) => id.provider === 'discord'));
+      const discordIden = u.identities?.find((id: { provider?: string; identity_data?: Record<string, unknown> }) => id.provider === 'discord');
+      const dUid = (discordIden?.identity_data?.provider_id ?? discordIden?.identity_data?.sub) as string | undefined;
+      if (dUid) setDiscordUid(dUid);
       return {
         id: u.id,
         name: u.user_metadata?.full_name
@@ -368,6 +459,63 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
   }, [slug]);
 
   useEffect(() => { fetchComments(); }, [fetchComments]);
+
+  // ── Highlight-to-Quote listener ───────────────────────────────────────────
+  useEffect(() => {
+    function onSelectionChange() {
+      const sel = window.getSelection()?.toString().trim() ?? '';
+      if (sel.length >= 12 && sel.length <= 400) {
+        setSelectedQuote(sel);
+      } else {
+        setSelectedQuote('');
+      }
+    }
+    document.addEventListener('mouseup', onSelectionChange);
+    return () => document.removeEventListener('mouseup', onSelectionChange);
+  }, []);
+
+  async function handleUpvote(commentId: string) {
+    const res = await fetch('/api/discord/comments/vote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ commentId }),
+    });
+    if (res.status === 401) {
+      window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+      return;
+    }
+    if (res.ok) {
+      const { voted, upvotes } = await res.json();
+      setComments((prev) =>
+        prev.map((c) => (c.id === commentId ? { ...c, userVoted: voted, upvotes } : c)),
+      );
+    }
+  }
+
+  async function handleReport(commentId: string) {
+    const res = await fetch('/api/discord/comments/report', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ commentId, reason: 'Flagged by reader for review' }),
+    });
+    if (res.status === 401) {
+      window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+      return;
+    }
+    if (res.ok) {
+      setSuccessMsg('Comment reported for moderator review.');
+      setTimeout(() => setSuccessMsg(''), 4000);
+    }
+  }
+
+  async function handleDelete(commentId: string) {
+    const res = await fetch(`/api/discord/comments?id=${encodeURIComponent(commentId)}`, {
+      method: 'DELETE',
+    });
+    if (res.ok) {
+      setComments((prev) => prev.filter((c) => c.id !== commentId && c.parentId !== commentId));
+    }
+  }
 
   // ── @Mention autocomplete lookup ─────────────────────────────────────────
   useEffect(() => {
@@ -497,6 +645,7 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
           slug,
           body: draft.trim(),
           articleTitle,
+          tag: commentTag,
           // Pass guest name so Discord webhook can display it
           guestName: (ANONYMOUS_COMMENTS && !user) ? guestName.trim() : undefined,
         }),
@@ -585,14 +734,34 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
     >
 
       {/* Header */}
-      <div className={`flex items-center justify-between ${compact ? 'mb-3' : 'mb-6'}`}>
-        <h2 className={`${compact ? 'text-base' : 'text-xl'} font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2`}>
-          <DiscordIcon className={`${compact ? 'w-4 h-4' : 'w-5 h-5'} text-[#5865F2]`} />
-          Discussion
-          {comments.length > 0 && (
-            <span className="text-xs font-normal text-gray-500 dark:text-gray-400 ml-0.5">({comments.length})</span>
+      <div className={`flex items-center justify-between gap-2 flex-wrap ${compact ? 'mb-3' : 'mb-6'}`}>
+        <div className="flex items-center gap-3">
+          <h2 className={`${compact ? 'text-base' : 'text-xl'} font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2`}>
+            <DiscordIcon className={`${compact ? 'w-4 h-4' : 'w-5 h-5'} text-[#5865F2]`} />
+            Discussion
+            {comments.length > 0 && (
+              <span className="text-xs font-normal text-gray-500 dark:text-gray-400 ml-0.5">({comments.length})</span>
+            )}
+          </h2>
+          {comments.length > 1 && (
+            <div className="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5 text-[11px] font-semibold">
+              <button
+                type="button"
+                onClick={() => setSortBy('top')}
+                className={`px-2 py-0.5 rounded-md transition-colors ${sortBy === 'top' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'}`}
+              >
+                Top
+              </button>
+              <button
+                type="button"
+                onClick={() => setSortBy('newest')}
+                className={`px-2 py-0.5 rounded-md transition-colors ${sortBy === 'newest' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'}`}
+              >
+                Newest
+              </button>
+            </div>
           )}
-        </h2>
+        </div>
 
         {/* Signed-in pill */}
         {user && (
@@ -682,6 +851,24 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
                 </div>
               )}
 
+              {/* Intent Tag Selector */}
+              <div className="flex flex-wrap gap-1.5">
+                {(Object.keys(COMMENT_TAGS) as CommentTag[]).map((tKey) => (
+                  <button
+                    key={tKey}
+                    type="button"
+                    onClick={() => setCommentTag(tKey)}
+                    className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-colors ${
+                      commentTag === tKey
+                        ? 'border-[#5865F2] bg-[#5865F2]/10 text-[#5865F2]'
+                        : 'border-gray-200 bg-white text-gray-500 hover:border-gray-300'
+                    }`}
+                  >
+                    {COMMENT_TAGS[tKey].label}
+                  </button>
+                ))}
+              </div>
+
               <div className="relative">
                 <textarea
                   value={draft}
@@ -760,6 +947,13 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
         <div className={`divide-y divide-gray-100 dark:divide-gray-800 ${compact ? 'max-h-[420px] overflow-y-auto pr-1' : ''}`}>
           {comments
             .filter((c) => !c.parentId)
+            .sort((a, b) => {
+              if (sortBy === 'top') {
+                const diff = (b.upvotes ?? 0) - (a.upvotes ?? 0);
+                if (diff !== 0) return diff;
+              }
+              return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+            })
             .map((root) => {
               const replies = comments
                 .filter((r) => r.parentId === root.id)
@@ -771,6 +965,11 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
                   <CommentCard
                     comment={root}
                     canReply={Boolean(user?.hasDiscord)}
+                    isOwn={Boolean(discordUid && root.discordId === discordUid)}
+                    onUpvote={() => handleUpvote(root.id)}
+                    onReport={() => handleReport(root.id)}
+                    onDelete={() => handleDelete(root.id)}
+                    onForward={() => setForwardComment(root)}
                     onReply={() => {
                       setReplyingTo({ rootId: root.id, username: root.discordUsername });
                       setReplyDraft('');
@@ -786,6 +985,11 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
                           comment={reply}
                           isReply
                           canReply={Boolean(user?.hasDiscord)}
+                          isOwn={Boolean(discordUid && reply.discordId === discordUid)}
+                          onUpvote={() => handleUpvote(reply.id)}
+                          onReport={() => handleReport(reply.id)}
+                          onDelete={() => handleDelete(reply.id)}
+                          onForward={() => setForwardComment(reply)}
                           onReply={() => {
                             setReplyingTo({ rootId: root.id, username: reply.discordUsername });
                             setReplyDraft(`@${reply.discordUsername} `);
@@ -814,7 +1018,25 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
                           Cancel
                         </button>
                       </div>
-                      <div className="relative">
+                      {/* Intent Tag Selector */}
+              <div className="flex flex-wrap gap-1.5">
+                {(Object.keys(COMMENT_TAGS) as CommentTag[]).map((tKey) => (
+                  <button
+                    key={tKey}
+                    type="button"
+                    onClick={() => setCommentTag(tKey)}
+                    className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-colors ${
+                      commentTag === tKey
+                        ? 'border-[#5865F2] bg-[#5865F2]/10 text-[#5865F2]'
+                        : 'border-gray-200 bg-white text-gray-500 hover:border-gray-300'
+                    }`}
+                  >
+                    {COMMENT_TAGS[tKey].label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative">
                         <textarea
                           value={replyDraft}
                           onChange={(e) => handleDraftChange(e.target.value, 'reply')}
@@ -893,6 +1115,29 @@ export default function DiscordComments({ slug, articleTitle, compact = false }:
         </a>
         {articleTitle ? ` · ${articleTitle}` : ''}.
       </p>
+
+      <ForwardModal
+        open={Boolean(forwardComment)}
+        onClose={() => setForwardComment(null)}
+        articleSlug={slug}
+        articleTitle={articleTitle}
+        quotedText={forwardComment ? `@${forwardComment.discordUsername}: ${forwardComment.body}` : undefined}
+        label="Forward Comment to Member"
+      />
+
+      {selectedQuote && user?.hasDiscord && (
+        <button
+          type="button"
+          onClick={() => {
+            setDraft((prev) => (prev ? `${prev}\n> "${selectedQuote}"\n` : `> "${selectedQuote}"\n`));
+            setSelectedQuote('');
+            document.getElementById('discord-comments')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className="fixed bottom-5 right-5 z-40 rounded-full bg-black text-white px-4 py-2 text-xs font-bold shadow-lg hover:bg-gray-800 transition-colors"
+        >
+          💬 Quote in Comment
+        </button>
+      )}
     </section>
   );
 }

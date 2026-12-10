@@ -25,10 +25,19 @@
 - **Pure Reader Scoring (No Text Editing):** Readers rate whether an article is **`✅ Objective & True`** or **`⚠️ Needs Context`** (`article_scores` table, 1 vote per user per article).
 - **ARC-Weighted:** Ratings are weighted by the reader's ARC tier (`1x` Reader, `2x` Contributor, `3x` Trusted Reader).
 
-### D. ARC — Aura Reading Credit (`warc_karma.md`)
-- **Verified Reading Karma:** Signed-in readers earn `+2 ARC` per article after 10 seconds of active dwell time (capped at `20 ARC/day`, 1 award per article per day), logged in `arc_ledger`.
-- **Tiers:** `🌱 Building ARC (0–49)` → `✅ Objective Contributor (50+)` → `✅ Certified Trusted (250+)`.
-- **Display:** Full progress meter in `/account` (`VaultDashboard`) and compact badge on `/u/[username]`.
+### D. ARC — Aura Reading Credit, XP Levels & Seasonal Prestige (`warc_karma.md`)
+- **Verified Reading Karma:** Signed-in readers earn `+2 ARC XP` per article after 10 seconds of active dwell time (capped at `20 XP/day`, 1 award per article per day), logged in `arc_ledger`.
+- **5 Levels & Unlockable Rewards (Max `250 XP`):**
+  - `Lvl 1 (0 XP) · Observer`: Save, Like & `1x` Objective Meter Vote
+  - `Lvl 2 (20 XP) · Regular Reader`: Custom Bio & Social Links on `/u/[username]`
+  - `Lvl 3 (50 XP) · Objective Contributor`: `2x` Objective Meter Weight + `✅` Contributor Badge
+  - `Lvl 4 (150 XP) · Beat Analyst`: Priority Story Alerts & Quote Forwarding
+  - `Lvl 5 (250 XP) · Certified Trusted`: `3x` Objective Meter Weight & Prestige Eligible
+- **Seasonal Prestige (4 Calendar Seasons/Year — Spring, Summer, Fall, Winter):**
+  - `prestige_count` and `seasonal_badges` **never reset**; only `arc_score` (XP) and Level reset each season.
+  - At Level 5 (`250 XP`), readers keep full Level 5 unlocks until they manually **Prestige** (earning that season's exclusive badge and resetting XP to `0`).
+  - On season rollover, anyone still maxed at `250 XP` is **automatically prestiged** for the ending season before XP resets to `0`.
+- **Display:** Full XP meter, level unlocks, and Prestige button in `/account` (`VaultDashboard`), plus compact `Lvl N` + `🏆 Prestige ×N` badge on `/u/[username]`.
 
 ### E. Discord-Exclusive Comments, Replies, Citations & Breadcrumbs
 - **Discord Auth Gate:** Commenting requires a connected Discord identity (Google/Email users can link Discord via **"Connect Discord Account"**).
@@ -58,7 +67,7 @@ Restart `npm run dev` so both `:3000` (`.com`) and `:3001` (`.org`) have the lat
 1. Open `http://localhost:3000/login` — verify **Continue with Google**, **Continue with Discord**, and **Email/Password** are visible.
 2. Sign in with **Discord** — verify it returns you cleanly without `auth_failed` and navbar shows your username.
 3. Open `http://localhost:3000/account`:
-   - Confirm **Overview** renders your **ARC Audience Score** meter, stats, and reading streak.
+   - Confirm **Overview** renders your **ARC XP Level & Seasonal Prestige** card (`Level 1–5`, level unlocks, season label), stats, `Your Interest Map`, and `Recent Activity` (including your Discord comments).
    - Check **Alerts**, **Liked**, **Saved**, **History**, and **Profile** tabs.
 
 ### Step 3: Reader Engagement & Objective Meter (`.com` & `.org`)

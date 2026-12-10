@@ -56,8 +56,24 @@ async function computeSummary(siteDomain: string, slug: string, userId?: string)
 
   const totalRatings = objectiveCount + needsContextCount;
   const objectivePct = totalWeight > 0 ? Math.round((objWeight / totalWeight) * 100) : null;
+  const QUORUM = 10;
 
-  return { objectivePct, totalRatings, objectiveCount, needsContextCount, userVerdict };
+  let consensusStatus: 'pending_quorum' | 'objective' | 'contested' | 'disputed' = 'pending_quorum';
+  if (totalRatings >= QUORUM && objectivePct !== null) {
+    if (objectivePct >= 75) consensusStatus = 'objective';
+    else if (objectivePct >= 40) consensusStatus = 'contested';
+    else consensusStatus = 'disputed';
+  }
+
+  return {
+    objectivePct,
+    totalRatings,
+    objectiveCount,
+    needsContextCount,
+    userVerdict,
+    quorumTarget: QUORUM,
+    consensusStatus,
+  };
 }
 
 export async function GET(req: NextRequest) {
