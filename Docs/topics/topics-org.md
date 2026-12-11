@@ -52,6 +52,7 @@
 |---|---|---|---|---|
 | **Andrew & Tristan Tate UK Extradition Proceedings** | `/blog/andrew-tate-tristan-tate-uk-extradition-hearing-delayed-miami` | **LIVE** (Nov 23, 2026) | **Jan 2027** (Final UK Extradition Hearing in S.D. Fla.) | Outcomes of Nov 30 habeas bail challenges and January 2027 extradition ruling |
 | **LW Automotive / Lorne Farone $7.5M Floor-Plan & Ferrari Theft** | `/local/us-news/pennsylvania-lw-automotive-ferrari-theft-wesbanco-fraud` | **LIVE** (Dec 10, 2026) | **Late Dec 2026** (Civil Hearing) & **Jan 2027** (Preliminary Hearing `MJ-05236-CR-0000073-2026`) | Inventory accounting of 60 missing exotics, federal referral watch, and consumer title/replevin outcomes |
+| **Beast Games Contestant Class Action (`2:25-cv-03051`)** | `/local/us-news/beast-games-contestant-lawsuit-status-2026` | **LIVE** (Dec 10, 2026) | **2027 C.D. Cal. Ruling on Stay Motions & Class Cert.** | Judge Cynthia Valenzuela's ruling on defense stay motions and discovery schedule |
 
 ---
 

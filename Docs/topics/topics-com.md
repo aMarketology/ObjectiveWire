@@ -40,6 +40,11 @@
 | **GTA 6** | `/video-games` | **LIVE** (Trailer 2 Breakdown) | **Next Rockstar Trailer / Release Window** | Pre-order editions, PC release timeline, and online economy breakdown |
 | **Female Creators / YouTubers** | `/creator` | **Backlog** | **On Major Creator Announcements / Controversies** | Tier 1 targets: SSSniperWolf, Pokimane, Alix Earle, Charli D'Amelio, Emma Chamberlain, Valkyrae |
 | **AI & Hardware (GPT-5 / RTX 5090)** | `/news` | **Backlog** | **On Official Launch / Earnings** | Model benchmarks, pricing tiers, and developer API impact |
+| **The Amazing Race Season 39 Finale** | `/reality-tv/amazing-race/season-39/finale-winners-javi-erin` | **LIVE** (Dec 10, 2026) | **Season 40 Cast & Premiere Announcement (2027)** | Season 40 cast reveal, route twist, and premiere schedule |
+| **The Amazing Race Season 39 Runners-Up & S40 Petition** | `/reality-tv/amazing-race/season-39/runner-up-teams-ali-joanna-conner-garrett-puzzle` | **LIVE** (Dec 10, 2026) | **Season 40 Filming & Rule Updates (2027)** | CBS response to anti-copying petition & Season 40 non-celebrity cast |
+| **Survivor 51 Episode 12 ("My Time Is Up")** | `/reality-tv/survivor/season-51/episode-12-recap-thien-an-nguyen-exit` | **LIVE** (Dec 10, 2026) | **Wed Dec 16, 2026** (Survivor 51 Finale) | Final Five showdown, winner coronation (Sharonda vs. Jelly vs. Mike), and finale exit interviews |
+| **Beast Games Season 3 (World Champions)** | `/creator/beast-games-season-3-release-date-prize-players` | **LIVE** (Dec 10, 2026) | **Wed Dec 16, 2026** (Ep. 1–3 Premiere) & **Wed Jan 13, 2027** (Grand Finale) | Weekly recaps, Roman Colosseum challenge breakdown, and $5M World Champion crowning |
+| **Beast Games Season 3 Rumors & Prediction Markets** | `/creator/beast-games-season-3-rumors-prediction-markets` | **LIVE** (Dec 10, 2026) | **Wed Jan 13, 2027** (Market Resolution) | Track Story Inc Media continental odds & final prize payout resolution |
 
 ---
 
