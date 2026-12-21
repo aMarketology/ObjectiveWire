@@ -29,6 +29,7 @@
 | **2026 MLS Cup Playoffs & Odds** | `/mls/2026-mls-cup-odds-favorites-predictions` | **LIVE** (Nov 22, 2026) | **Archived / Pre-Playoffs** | Superseded by Matchup Scenarios & Playoffs Recap |
 | **2026 FIFA World Cup** | `/world-cup` | **LIVE** | **Ongoing → Post-Tournament 2026/2027 Offseason** | World Cup legacy, host-city economic impact audit, and 2030 cycle preview |
 | **Premier League & Golf** | `/premier-league`, `/golf` | **LIVE** | **Weekly / Major Calendar** | Transfer window (Jan 2027) and 2027 PGA Tour opening swing |
+| **ONE Championship (MMA / Muay Thai / Kickboxing)** | `/ufc` (or `/one-championship`) | **Active Beat** | **Dec 2026 Live Cards & Upcoming Title Fights** | Live fight results, title-bout breakdowns, bonuses, and next-card matchups |
 
 ---
 
@@ -45,6 +46,7 @@
 | **Survivor 51 Episode 12 ("My Time Is Up")** | `/reality-tv/survivor/season-51/episode-12-recap-thien-an-nguyen-exit` | **LIVE** (Dec 10, 2026) | **Wed Dec 16, 2026** (Survivor 51 Finale) | Final Five showdown, winner coronation (Sharonda vs. Jelly vs. Mike), and finale exit interviews |
 | **Beast Games Season 3 (World Champions)** | `/creator/beast-games-season-3-release-date-prize-players` | **LIVE** (Dec 10, 2026) | **Wed Dec 16, 2026** (Ep. 1–3 Premiere) & **Wed Jan 13, 2027** (Grand Finale) | Weekly recaps, Roman Colosseum challenge breakdown, and $5M World Champion crowning |
 | **Beast Games Season 3 Rumors & Prediction Markets** | `/creator/beast-games-season-3-rumors-prediction-markets` | **LIVE** (Dec 10, 2026) | **Wed Jan 13, 2027** (Market Resolution) | Track Story Inc Media continental odds & final prize payout resolution |
+| **Avengers: Doomsday Prediction Market Meltdown** | `/news/avengers-doomsday-prediction-market-meltdown-kalshi-polymarket` | **LIVE** (Dec 21, 2026) | **Dec 21 RT Cutoff & Final Box Office Totals** | Final Kalshi `kxroleinproductiondoomsday` & `kxrt-ave` resolutions and studio compliance rules |
 
 ---
 

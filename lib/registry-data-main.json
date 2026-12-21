@@ -1,5 +1,30 @@
 [
   {
+    "slug": "/news/avengers-doomsday-prediction-market-meltdown-kalshi-polymarket",
+    "title": "Market Meltdown: Inside the Avengers: Doomsday Prediction Market Disaster",
+    "description": "Nearly $39M in Rotten Tomatoes volume and a $9.8M cast market on Kalshi and Polymarket unraveled over Avengers: Doomsday—driven by cameo technicalities, a 39%–42% critical collapse, and leak-driven suspensions.",
+    "publishDate": "2026-12-21",
+    "modifiedDate": "2026-12-21",
+    "category": "News",
+    "tags": [
+      "Avengers: Doomsday",
+      "Kalshi",
+      "Polymarket",
+      "Prediction Markets",
+      "MCU",
+      "Box Office"
+    ],
+    "author": "Jack Sterling",
+    "authorSlug": "jack-sterling",
+    "priority": 0.7,
+    "changeFrequency": "weekly",
+    "imageUrl": "/thumbnails/news-avengers-doomsday-prediction-market-meltdown-kalshi-polymarket.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "Avengers: Doomsday Kalshi and Polymarket prediction market meltdown",
+    "featured": false
+  },
+  {
     "slug": "/creator/beast-games-season-3-release-date-prize-players",
     "title": "MrBeast Brings $5M 'Beast Games' Showdown to Rome's Colosseum After 1,500 Years",
     "description": "Beast Games: World Champions (Season 3) premieres Wednesday, December 16, 2026 on Prime Video. Get the exact prize money, 196-player format, episode rollout, and Roman Colosseum reveal.",
@@ -14,7 +39,7 @@
       "Jeff Allen",
       "Roman Colosseum"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -39,7 +64,7 @@
       "Story Inc Media",
       "Prime Video"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -65,7 +90,8 @@
       "Charlotte FC",
       "St. Louis CITY SC"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mls-2026-mls-cup-final-matchup-scenarios-hosting-rules.jpg",
@@ -90,7 +116,8 @@
       "Columbus Crew",
       "St. Louis CITY SC"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mls-2026-mls-cup-playoffs-recap-upsets-bracket.jpg",
@@ -115,7 +142,7 @@
       "Erin Taylor",
       "Ali Krieger"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -141,7 +168,7 @@
       "Garrett McGuire",
       "Season 40"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -167,7 +194,7 @@
       "Sharonda Cox",
       "Jelly Loblack"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -370,7 +397,8 @@
       "Express Pass",
       "Phil Keoghan"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
+    "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/reality-tv-amazing-race-season-39-episode-6-recap.jpg",
@@ -393,7 +421,8 @@
       "Jeff Probst",
       "CBS"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
+    "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/reality-tv-survivor-season-51-episode-6-recap.jpg",
@@ -416,7 +445,8 @@
       "Kelly Clarkson",
       "Adam Levine"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
+    "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/reality-tv-the-voice-season-30-update.jpg",
@@ -439,7 +469,8 @@
       "MLB",
       "Jackson Chourio"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mlb-brewers-rays-world-series-game-3-2026.jpg",
@@ -462,7 +493,8 @@
       "Mike McCarthy",
       "Joe Montana"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/nfl-aaron-rodgers-2026-steelers-season-stats-milestones.jpg",
@@ -485,7 +517,8 @@
       "NFL",
       "New York Jets"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/nfl-kirk-cousins-raiders-qb1-jets-fernando-mendoza.jpg",
@@ -508,7 +541,8 @@
       "England",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/soccer-harry-kane-2026-ballon-dor-winner.jpg",
@@ -531,7 +565,8 @@
       "WNBA Finals",
       "Basketball"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/wnba-finals-game-6-state-farm-arena-afternoon-schedule.jpg",
@@ -554,7 +589,8 @@
       "Alaric Jackson",
       "Bradley Chubb"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/nfl-alaric-jackson-suspension-appeal-bradley-chubb-2026.jpg",
@@ -577,7 +613,8 @@
       "Bantamweight",
       "Free Agency"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/ufc-farid-basharat-removed-ufc-roster-free-agency-2026.jpg",
@@ -600,7 +637,8 @@
       "Braves",
       "Playoffs"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mlb-dodgers-braves-nlds-game-4-2026.jpg",
@@ -623,7 +661,8 @@
       "Cam Jurgens",
       "Trade"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
+    "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/news-cam-jurgens-trade-ravens-eagles-2026.jpg",
@@ -646,7 +685,7 @@
       "USMNT",
       "Kirin Cup"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -670,7 +709,7 @@
       "Soccer",
       "Friendlies"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -694,7 +733,7 @@
       "Explainer",
       "Disgrace of Gijon"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -718,7 +757,7 @@
       "Ali Krieger",
       "Express Pass"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -742,7 +781,7 @@
       "Dee Valladares",
       "Rick Devens"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -766,7 +805,7 @@
       "Open Era",
       "Cast List"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -790,7 +829,7 @@
       "Jeff Probst",
       "Open Era"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -814,7 +853,7 @@
       "Hypercar",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -838,7 +877,7 @@
       "Hybrid Hypercar",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -862,7 +901,7 @@
       "Track Car",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -887,7 +926,7 @@
       "Hybrid V8",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -911,7 +950,7 @@
       "Hypercar",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -935,7 +974,7 @@
       "Science",
       "Montreal Protocol"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Wang",
     "authorSlug": "jack-wang",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -957,7 +996,7 @@
       "Austin FC",
       "Colorado Rapids"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -979,7 +1018,7 @@
       "New York Red Bulls",
       "Jude Terry"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1001,7 +1040,7 @@
       "St. Louis CITY SC",
       "Kristoffer Velde"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1024,7 +1063,7 @@
       "Rivalry",
       "Red Cards"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1046,7 +1085,7 @@
       "LA Galaxy",
       "Clean Sheet"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1068,7 +1107,7 @@
       "Atlanta United",
       "Antoine Griezmann"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1089,7 +1128,7 @@
       "Charlotte FC",
       "CF Montréal"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1112,7 +1151,7 @@
       "Robert Lewandowski",
       "Casemiro"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1134,7 +1173,7 @@
       "Columbus Crew",
       "Tai Baribo"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1155,7 +1194,7 @@
       "Houston Dynamo",
       "Real Salt Lake"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1176,7 +1215,7 @@
       "FC Dallas",
       "Minnesota United"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1198,7 +1237,7 @@
       "NYCFC",
       "Carles Gil"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1220,7 +1259,7 @@
       "FC Cincinnati",
       "Bruno Damiani"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1242,7 +1281,7 @@
       "Nashville SC",
       "MLS Eastern Conference"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1264,7 +1303,7 @@
       "Guardians",
       "Arizona"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1286,7 +1325,7 @@
       "Nationals",
       "Atlanta"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1309,7 +1348,7 @@
       "Boston",
       "Los Angeles"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1331,7 +1370,7 @@
       "Yankees",
       "Chicago"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1353,7 +1392,7 @@
       "Royals",
       "Colorado"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1376,7 +1415,7 @@
       "Houston",
       "Texas"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1398,7 +1437,7 @@
       "Mets",
       "Miami"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1420,7 +1459,7 @@
       "Reds",
       "Pittsburgh"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1442,7 +1481,7 @@
       "Giants",
       "San Diego"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1464,7 +1503,7 @@
       "Twins",
       "Seattle"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1487,7 +1526,7 @@
       "Baseball",
       "2026"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1511,7 +1550,7 @@
       "Patriots",
       "2026 Season"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1535,7 +1574,7 @@
       "Transfer",
       "La Liga"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1558,7 +1597,7 @@
       "Soccer",
       "World Cup"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1582,7 +1621,7 @@
       "MMA",
       "BMF"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1604,7 +1643,7 @@
       "World Cup 2026",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1627,7 +1666,7 @@
       "Luxury EV",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -1650,7 +1689,7 @@
       "Performance EV",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -1673,7 +1712,7 @@
       "Black Label",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -1696,7 +1735,7 @@
       "V8",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -1719,7 +1758,7 @@
       "V8",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -1743,7 +1782,7 @@
       "Ferran Torres",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1769,7 +1808,7 @@
       "Bellingham",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1793,7 +1832,7 @@
       "Messi",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1816,7 +1855,7 @@
       "Supercar",
       "Hybrid"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -1841,7 +1880,7 @@
       "Automotive",
       "2026"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -1865,7 +1904,7 @@
       "Supercar",
       "Automotive"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -1891,7 +1930,7 @@
       "Extra Time",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1914,7 +1953,7 @@
       "Quarterfinal",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1937,7 +1976,7 @@
       "Quarterfinal",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1963,7 +2002,7 @@
       "Controversy",
       "Enzo Fernandez"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -1987,7 +2026,7 @@
       "Round of 16",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2012,7 +2051,7 @@
       "Ronaldo",
       "Iberian Derby"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2036,7 +2075,7 @@
       "Penalties",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2060,7 +2099,7 @@
       "Match Report",
       "Red Card"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2085,7 +2124,7 @@
       "Upset",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2109,7 +2148,7 @@
       "Mbappe",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2133,7 +2172,7 @@
       "Match Report",
       "Atlas Lions"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2157,7 +2196,7 @@
       "Extra Time",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2181,7 +2220,7 @@
       "Kane",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2207,7 +2246,7 @@
       "Balogun",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2232,7 +2271,7 @@
       "Spain",
       "Champions"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "https://www.objectivewire.com/api/og?slug=%2Fpredict%2Fworld-cup%2F2026",
@@ -2254,7 +2293,7 @@
       "Polymarket",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "https://www.objectivewire.com/api/og?slug=%2Fpredictions%2Fworld-cup-2026-winner",
@@ -2277,7 +2316,7 @@
       "Mbappe",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2301,7 +2340,7 @@
       "Match Report",
       "Co-hosts"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2325,7 +2364,7 @@
       "Haaland",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2348,7 +2387,7 @@
       "Round of 32",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2372,7 +2411,7 @@
       "Upset",
       "Penalty Shootout"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2396,7 +2435,7 @@
       "Upset",
       "Penalty Shootout"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2419,7 +2458,7 @@
       "Motorsport",
       "GT4"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -2443,7 +2482,7 @@
       "Group B",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2468,7 +2507,7 @@
       "Vinícius Júnior",
       "Neymar"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2491,7 +2530,7 @@
       "Group E",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2515,7 +2554,7 @@
       "Match Report",
       "Upset"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2538,7 +2577,7 @@
       "Knockout Stage",
       "Jack Brennan"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2563,7 +2602,7 @@
       "Match Report",
       "Co-Hosts"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2587,7 +2626,7 @@
       "Match Report",
       "Round of 32"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2611,7 +2650,7 @@
       "Injury Return",
       "Selecao"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2635,7 +2674,7 @@
       "Match Report",
       "Upset"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2659,7 +2698,7 @@
       "Match Report",
       "Co-Hosts"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2683,7 +2722,7 @@
       "Preview",
       "World Cup Decider"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2707,7 +2746,7 @@
       "Preview",
       "World Cup Decider"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2731,7 +2770,7 @@
       "Preview",
       "World Cup Decider"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2756,7 +2795,7 @@
       "Mbappe",
       "Preview"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2780,7 +2819,7 @@
       "Preview",
       "World Cup Decider"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2804,7 +2843,7 @@
       "Group A",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2828,7 +2867,7 @@
       "Match Report",
       "Lionel Messi"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2851,7 +2890,7 @@
       "Group B",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2875,7 +2914,7 @@
       "Match Report",
       "Cristiano Ronaldo"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2898,7 +2937,7 @@
       "Group G",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2921,7 +2960,7 @@
       "Group H",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2944,7 +2983,7 @@
       "Group H",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2967,7 +3006,7 @@
       "Group F",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -2990,7 +3029,7 @@
       "Explainer",
       "USA"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.8,
     "changeFrequency": "weekly",
@@ -3013,7 +3052,7 @@
       "Group E",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3036,7 +3075,7 @@
       "Group E",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3059,7 +3098,7 @@
       "Group F",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3082,7 +3121,7 @@
       "Group D",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3105,7 +3144,7 @@
       "Group C",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3128,7 +3167,7 @@
       "Group C",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3151,7 +3190,7 @@
       "Group B",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3174,7 +3213,7 @@
       "Group B",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3198,7 +3237,7 @@
       "Group D",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3221,7 +3260,7 @@
       "FIFA",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3244,7 +3283,7 @@
       "Group A",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3267,7 +3306,7 @@
       "Group A",
       "Match Report"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3290,7 +3329,7 @@
       "DBX S",
       "Supercars"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -3313,7 +3352,7 @@
       "Standings",
       "Playoffs"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3336,7 +3375,7 @@
       "Soccer",
       "Football"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3359,7 +3398,7 @@
       "FIFA",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3381,7 +3420,7 @@
       "American Muscle",
       "Collector Car"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -3403,7 +3442,7 @@
       "American Muscle",
       "Car News"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Wang",
     "authorSlug": "jack-wang",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -3425,7 +3464,7 @@
       "Sports Car",
       "V10"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
     "imageUrl": "https://www.objectivewire.com/api/og?slug=%2Fcars%2Fdodge-viper-history",
@@ -3446,7 +3485,7 @@
       "San Antonio Spurs",
       "Victor Wembanyama"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3468,7 +3507,7 @@
       "Philadelphia Eagles",
       "A.J. Brown"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Carson Scott",
     "authorSlug": "carson-scott",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3489,7 +3528,7 @@
       "ATP",
       "Queens Club Championships 2026 Guide"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Madison Younghans",
     "authorSlug": "madison-younghans",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3509,7 +3548,7 @@
       "Serena Williams",
       "Queen"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Madison Younghans",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "https://www.objectivewire.com/api/og?slug=%2Ftennis%2Fserena-williams-queens-club-2026-return",
@@ -3530,7 +3569,7 @@
       "Grass Court",
       "All England Club"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Madison Younghans",
     "authorSlug": "madison-younghans",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3552,7 +3591,7 @@
       "Soccer",
       "Jude Bellingham"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3574,7 +3613,7 @@
       "France",
       "England"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3617,7 +3656,7 @@
       "Exmor RS",
       "NP-SA100"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Alfonso",
     "authorSlug": "alfasa",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3640,7 +3679,7 @@
       "Sports Car",
       "Limited Edition"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -3663,7 +3702,7 @@
       "Supercar",
       "One-of-One"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -3686,7 +3725,7 @@
       "Supercar",
       "SF90 XX"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -3732,7 +3771,7 @@
       "Sports Betting",
       "May 2026"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3755,7 +3794,7 @@
       "Sports Science",
       "Soccer Analytics"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Alfonso",
     "authorSlug": "alfasa",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3778,7 +3817,7 @@
       "FIFA",
       "USA Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3800,7 +3839,7 @@
       "Premier League",
       "Champions League"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3822,7 +3861,7 @@
       "Premier League",
       "Bramley-Moore Dock"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3844,7 +3883,7 @@
       "Premier League",
       "Europa League"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3866,7 +3905,7 @@
       "Premier League",
       "Old Trafford"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3888,7 +3927,7 @@
       "Soccer",
       "Sports History"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3910,7 +3949,7 @@
       "Premier League",
       "Relegation"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3932,7 +3971,7 @@
       "Toronto FC",
       "MLS"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3954,7 +3993,7 @@
       "Elon Musk",
       "Chamath Palihapitiya"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "authorSlug": "jack-sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -3976,7 +4015,7 @@
       "La Liga",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Brennan",
     "authorSlug": "jack-brennan",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -3998,7 +4037,7 @@
       "Electric Car",
       "Hypercar"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ZWire Auto Desk",
     "priority": 0.6,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/ferrari-luce-electric-2026.jpg",
@@ -4022,7 +4061,7 @@
       "2026 Season",
       "Baseball Standings"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mlb-2026-season-standings-april-update.jpg",
@@ -4044,7 +4083,7 @@
       "Baseball Technology",
       "Hawk-Eye"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mlb-robot-umpires-abs-challenge-2026.jpg",
@@ -4064,7 +4103,7 @@
       "Automotive",
       "Bugatti Tourbillon V16 Hybrid Reveal 2026"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Conan D. Boyle",
     "authorSlug": "conan-boyle",
     "priority": 0.6,
     "changeFrequency": "weekly",
@@ -4087,7 +4126,7 @@
       "USA 2026",
       "MetLife Stadium"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "authorSlug": "objectwire-sports-desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
@@ -4110,7 +4149,7 @@
       "Electric Vehicles",
       "US Auto Industry"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Auto Desk",
     "priority": 0.6,
     "changeFrequency": "weekly",
     "imageUrl": "https://images.unsplash.com/photo-1612825173281-9a193378527e?ixlib=rb-4.1.0&w=1200&q=85&fm=jpg&fit=crop&crop=entropy",
@@ -4132,7 +4171,7 @@
       "FIFA",
       "2026 World Cup"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Wang",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-italy-rejects-iran-replacement-world-cup-2026-zampolli.jpg",
@@ -4157,7 +4196,7 @@
       "Tickets",
       "Transit"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-fifa-world-cup-2026-five-major-issues-50-days.jpg",
@@ -4180,7 +4219,7 @@
       "Earth Day",
       "Sustainability"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-fifa-world-cup-2026-tree-planting-arbor-day-earth-day.jpg",
@@ -4203,7 +4242,7 @@
       "Convertible",
       "Automotive 2026"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "priority": 0.6,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/cars-porsche-911-gt3-sc-sport-cabriolet-reveal-2026.jpg",
@@ -4247,7 +4286,7 @@
       "Chris Martin",
       "MetLife Stadium"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-fifa-world-cup-2026-final-halftime-show-chris-martin.jpg",
@@ -4268,7 +4307,7 @@
       "New Jersey Transit",
       "MetLife Stadium"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-world-cup-2026-us-transit-prices-fans-outraged.jpg",
@@ -4292,7 +4331,7 @@
       "World Cup Qualification",
       "Bosnia"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Alfansa",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-2026-world-cup-48-team-field-complete-italy-out.jpg",
@@ -4316,7 +4355,7 @@
       "FIFA Statutes",
       "World Cup Controversy"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Alfansa",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-trump-iran-world-cup-2026-usa-hosting-controversy.jpg",
@@ -4339,7 +4378,7 @@
       "Western Conference",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mls-lafc-black-gold-lockdown.jpg",
@@ -4362,7 +4401,7 @@
       "Expansion",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mls-san-diego-fc-1904-fairytale.jpg",
@@ -4385,7 +4424,7 @@
       "Golden Boot",
       "Soccer"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Sports Desk",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/mls-san-jose-quakes-defensive-resurgence.jpg",
@@ -4441,7 +4480,7 @@
       "Estadio Akron",
       "FIFA 2026 Mexico"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Alfansa",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-fifa-backs-mexico-after-cartel-violence-jalisco.jpg",
@@ -4466,7 +4505,7 @@
       "Congress",
       "Counter-Drone"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Alfansa",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-news-host-cities-security-funding-frozen-dhs-shutdown.jpg",
@@ -4489,7 +4528,7 @@
       "Stadium",
       "Wembley"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "ObjectWire Editorial Team",
     "priority": 0.7,
     "changeFrequency": "weekly",
     "imageUrl": "/thumbnails/world-cup-england-scotland-stadium-row.jpg",
@@ -4777,7 +4816,7 @@
       "News",
       "Aoc Mlb Polymarket Gambling Warning"
     ],
-    "author": "ObjectWire Editorial",
+    "author": "Jack Sterling",
     "priority": 0.3,
     "changeFrequency": "monthly",
     "imageUrl": "/thumbnails/copyright-news-aoc-mlb-polymarket-gambling-warning.jpg",

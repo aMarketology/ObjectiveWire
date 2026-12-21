@@ -56,7 +56,31 @@
 
 ---
 
-## 5. .org Content Pipeline Workflow
+## 5. Fintech & Payment Architecture: Stripe Contractual Surcharge Series
+
+| # | Investigation / Headline Angle | Suggested Slug | Status | Next Research / Milestone | Technical & Legal Focus |
+|---|---|---|---|---|---|
+| 1 | **Incorporation by Reference and Opt-Out Defaulting: How Stripe's Services Agreement Legally Stacks API Surcharges Above 2.9%** | `/local/us-news/stripe-services-agreement-api-surcharge-stacking` | **NOT STARTED** | **Check Stripe SSA Updates / Pricing Docs** | SSA §§ 7 & 11.8 clickwrap dynamic pricing, auto-provisioned add-ons (Billing, Tax, Radar, BNPL), and +0.5% manual-entry flags |
+| 2 | **B2B Commercial Carve-Outs vs. FTC Drip-Pricing Rules: Why Payment Processors Are Exempt from Junk-Fee Enforcement** | `/local/us-news/stripe-b2b-drip-pricing-ftc-junk-fee-carve-out` | **NOT STARTED** | **Check FTC Rulemaking & UCC Case Law** | Consumer junk-fee rules vs. UCC B2B doctrine; `application_fee_amount` markups and net settlement deductions |
+| 3 | **Synthetic Tax Collection: How Automated Tax-Calculation APIs Extract Basis Points on Zero-Liability B2B Invoices** | `/local/us-news/stripe-tax-api-zero-liability-basis-points` | **NOT STARTED** | **Check Stripe Tax Pricing & Nexus Docs** | Per-transaction tax-engine fees (0.5%) extracted even when nexus thresholds aren't met or tax liability is $0.00 |
+| 4 | **The Liability Cap & Arbitration Shield: Inside Stripe's 3-Month Fee Ceiling and Mandatory Dispute Clauses** | `/local/us-news/stripe-liability-cap-arbitration-class-action-waiver` | **NOT STARTED** | **Check SSA §§ 8 & 11.4 / AAA Filings** | 3-month fee cap (or $500 ceiling) and mandatory binding arbitration / class-action waiver mechanics |
+
+---
+
+## 6. Prediction Markets & Federal Regulation: Kalshi Litigation & CFTC Series
+
+| # | Investigation / Headline Angle | Suggested Slug | Status | Next Research / Docket Date | Technical & Legal Focus |
+|---|---|---|---|---|---|
+| 5 | **Commodity Exchange Act Preemption vs. State Gaming Law: Inside the 20-State Legal War Against KalshiEX** | `/local/us-news/kalshi-cea-preemption-state-gaming-circuit-split` | **NOT STARTED** | **Check SCOTUS Cert. Petition & 3rd/4th/6th/9th Cir. Dockets** | *KalshiEX LLC v. Flaherty* (3rd Cir.) vs. 4th/6th/9th Cir. rulings, state AG actions (CA, NY, MA, NV), and AZ/UT criminal filings |
+| 6 | **Unlicensed Sportsbook or CFTC-Regulated Swap? Dissecting the *Pelayo v. Kalshi* Class Action and State Gambling-Loss Recovery Statutes** | `/local/us-news/pelayo-v-kalshi-class-action-gambling-loss-recovery` | **NOT STARTED** | **Check S.D.N.Y. Docket & MA Supreme Court** | *Pelayo et al. v. Kalshi Inc.* (S.D.N.Y.) restitution claims and state injunctions finding sports contracts lack hedging utility |
+| 7 | **Self-Certification Loopholes and CFTC Enforcement Warnings: How Kalshi Listed Unvetted Contracts Under Rule 40.2** | `/local/us-news/kalshi-cftc-rule-40-2-self-certification-enforcement` | **NOT STARTED** | **Check CFTC Orders & 17 CFR § 40.2 Filings** | Late-2026 CFTC warnings over unvetted event contracts + CEA § 6(c)(1) / Rule 180.1 insider-trading actions |
+| 8 | **Affiliated Market Makers and Quadratic Fee Extraction: Inside Kalshi Trading LLC's Dual Role on the Order Book** | `/local/us-news/kalshi-trading-llc-market-maker-quadratic-fees` | **NOT STARTED** | **Check Kalshi CFTC Filings & Fee Schedule** | Affiliate Kalshi Trading LLC taking opposite side of retail orders + quadratic fee curve `0.07 × C × P × (1 − P)` peaking at 50¢ |
+| 9 | **Clearinghouse Latency, Part 22 Segregation, and Phantom Portfolio Swings Inside Kalshi Klear LLC** | `/local/us-news/kalshi-klear-dco-part-22-ledger-latency` | **NOT STARTED** | **Check Kalshi Klear DCO Filings & Part 22 Disclosures** | Mark-to-market bid/ask swings, resting-order collateral locks, multi-shard reconciliation, and SVB / IntraFi sweep limits |
+| 10 | **Alternate Payment Rails, Withdrawal Holds, and CFTC Core Principles 11 & 12: Auditing Retail Cash-Out Friction** | `/local/us-news/kalshi-withdrawal-holds-cftc-core-principles-11-12` | **NOT STARTED** | **Check CFTC Reparations Docket & User Complaints** | Withdrawal freezes, biometric/source-of-funds loops, 0%–2% alternate-rail deductions vs. Core Principles 11 & 12 |
+
+---
+
+## 7. .org Content Pipeline Workflow
 
 1. **Case Intake:** Pick a `NOT STARTED` case or an active case with an upcoming **Next Research / Docket Date**.
 2. **Document Extraction:** Pull docket number, presiding judge, defense counsel, prosecuting agency, and indictment counts.

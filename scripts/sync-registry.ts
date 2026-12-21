@@ -189,13 +189,17 @@ function extractMetadataFromFile(filePath: string): PageMeta | null {
     // ── Extract authorSlug ────────────────────────────────────────────────
     const authorSlugMatch =
       content.match(/author_slug\s*:\s*['"`]([^'"`\r\n]{2,80})['"`]/) ||
-      content.match(/authorSlug\s*:\s*['"`]([^'"`\r\n]{2,80})['"`]/);
+      content.match(/authorSlug\s*:\s*['"`]([^'"`\r\n]{2,80})['"`]/) ||
+      content.match(/author\s*=\s*\{\s*\{[^}]*slug\s*:\s*['"`]([^'"`\r\n]{2,80})['"`]/);
     const authorSlug = authorSlugMatch?.[1]?.trim();
 
     // ── Extract author display name ───────────────────────────────────────
     const authorMatch =
       content.match(/author\s*:\s*['"`]([^'"`\r\n]{3,80})['"`]/) ||
-      content.match(/author\s*:\s*\{[^}]*name\s*:\s*['"`]([^'"`]{3,80})['"`]/);
+      content.match(/author\s*:\s*\{[^}]*name\s*:\s*['"`]([^'"`]{3,80})['"`]/) ||
+      content.match(/authors\s*:\s*\[\s*['"`]([^'"`\r\n]{3,80})['"`]/) ||
+      content.match(/author\s*=\s*['"`]([^'"`\r\n]{3,80})['"`]/) ||
+      content.match(/author\s*=\s*\{\s*\{[^}]*name\s*:\s*['"`]([^'"`]{3,80})['"`]/);
     const author = authorMatch?.[1]?.trim() ?? DEFAULT_AUTHOR;
 
     return {
