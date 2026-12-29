@@ -164,6 +164,7 @@ export async function POST(req: NextRequest) {
     parentId?: string | null;
     replyToUsername?: string;
     tag?: 'source' | 'context' | 'question' | 'discussion';
+    discordOnly?: boolean;
   };
   try {
     body = await req.json();
@@ -187,20 +188,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Comment exceeds 1000 characters' }, { status: 400 });
   }
 
-  // ── Determine commenter identity (Discord OAuth exclusive) ───────────────
+  // ── Determine commenter identity ─────────────────────────────────────────
   const authSupabase = await createAuthClient();
   const { data: { user } } = await authSupabase.auth.getUser();
 
   if (!user?.id || user.is_anonymous) {
-    return NextResponse.json({ error: 'Sign in with Discord to comment.' }, { status: 401 });
+    return NextResponse.json({ error: 'Sign in to comment.' }, { status: 401 });
   }
 
   const discordIdentity = user.identities?.find((id: { provider?: string }) => id.provider === 'discord');
   const isDiscordAuthed = user.app_metadata?.provider === 'discord' || !!discordIdentity;
 
-  if (!isDiscordAuthed) {
+  if (body.discordOnly && !isDiscordAuthed) {
     return NextResponse.json(
-      { error: 'Commenting is exclusively a Discord feature. Connect your Discord account to comment.' },
+      { error: 'Commenting on this thread requires a connected Discord account.' },
       { status: 403 },
     );
   }
@@ -246,7 +247,7 @@ export async function POST(req: NextRequest) {
     const userHash = crypto.createHash('sha256').update(hashSeed).digest('hex');
     const { data: existingProfile } = await supabase
       .from('public_profiles')
-      .select('id, origin_site')
+      .select('id, origin_site, role')
       .eq('user_hash', userHash)
       .maybeSingle();
 
@@ -258,11 +259,11 @@ export async function POST(req: NextRequest) {
         display_name: commenterName,
         email: user.email ?? null,
         avatar_url: commenterAvatar || null,
-        primary_provider: 'discord',
-        discord_id: commenterId,
-        discord_username: commenterName,
+        primary_provider: isDiscordAuthed ? 'discord' : (user.app_metadata?.provider ?? 'email'),
+        discord_id: isDiscordAuthed ? commenterId : null,
+        discord_username: isDiscordAuthed ? commenterName : null,
         origin_site: existingProfile?.origin_site ?? siteDomain,
-        role: 'contributor',
+        role: isDiscordAuthed ? 'contributor' : (existingProfile?.role === 'contributor' ? 'contributor' : 'reader'),
       },
       { onConflict: 'user_hash' },
     );

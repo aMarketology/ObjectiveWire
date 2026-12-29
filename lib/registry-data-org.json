@@ -1,5 +1,55 @@
 [
   {
+    "slug": "/local/austin/robert-kingham-austin-community-court-credit-card-scandal",
+    "title": "Inc.: Austin's $220,000 Credit-Card Scandal—and Its Surprising Link to AI",
+    "description": "Downtown Austin Community Court administrator Robert Kingham resigned after allegedly funneling over $212,000 in city credit card funds to a firm he registered. Here is what happened and whether he could be forced to pay it back.",
+    "publishDate": "2026-12-28",
+    "modifiedDate": "2026-12-28",
+    "category": "Local",
+    "tags": [
+      "Austin",
+      "Robert Kingham",
+      "ProCard Audit",
+      "Municipal Accountability",
+      "APD",
+      "Texas"
+    ],
+    "author": "Carson Scott",
+    "authorSlug": "carson-scott",
+    "priority": 0.6,
+    "changeFrequency": "weekly",
+    "imageUrl": "https://www.objectivewire.org/thumbnails/local-austin-robert-kingham-austin-community-court-credit-card-scandal.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "Robert Kingham Downtown Austin Community Court $212K ProCard scandal and forensic audit",
+    "featured": false
+  },
+  {
+    "slug": "/local/us-news/stripe-services-agreement-api-surcharge-stacking",
+    "title": "The 2.9% Illusion: How Stripe’s Services Agreement Legally Stacks API Surcharges Without a Contract Amendment",
+    "description": "Most merchants assume Stripe costs a flat 2.9% + 30¢. Part 1 of our investigative series dissects the Stripe Services Agreement to show how clickwrap incorporation, auto-provisioned modules, and API flags push effective rates far higher.",
+    "publishDate": "2026-12-28",
+    "modifiedDate": "2026-12-28",
+    "category": "Local",
+    "tags": [
+      "Stripe",
+      "Fintech",
+      "Payments",
+      "B2B Contracts",
+      "API Billing",
+      "SSA"
+    ],
+    "author": "Carson Scott",
+    "authorSlug": "carson-scott",
+    "priority": 0.6,
+    "changeFrequency": "weekly",
+    "imageUrl": "https://www.objectivewire.org/thumbnails/local-us-news-stripe-services-agreement-api-surcharge-stacking.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "Stripe Services Agreement Section 7 and Section 11.8 API surcharge stacking investigation",
+    "featured": false
+  },
+  {
     "slug": "/blog/daniel-perry-pardon-appeal-texas-court-criminal-appeals",
     "title": "Daniel Perry’s Criminal Docket Closes After Pardon Battle and 2026 Acquittal",
     "description": "With the Texas Court of Criminal Appeals leaving Gov. Greg Abbott’s full pardon intact and a Travis County jury acquitting Daniel Perry on a misdemeanor deadly conduct count in October 2026, state criminal proceedings have concluded.",

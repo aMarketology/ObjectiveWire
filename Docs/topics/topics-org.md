@@ -1,7 +1,7 @@
 # ObjectiveWire (.org) — Texas Investigations & Criminal Docket Calendar
 
 **Domain:** `https://www.objectivewire.org` (`OBJECTWIRE_SITE=org`)  
-**Last Updated:** December 9, 2026  
+**Last Updated:** December 28, 2026  
 **Purpose:** Track active `.org` investigative beats across Austin, Houston, San Antonio, and Greater Texas, including **Next Docket / Research Dates** so follow-up articles are published whenever court affidavits unseal, hearings occur, or new filings drop.
 
 ---
@@ -21,6 +21,7 @@
 | **Bare Cabaret Double Homicide** | `/blog/austin-bare-cabaret-capital-murder-trial-travis-county` | **LIVE** (Nov 29, 2026) | **Q1 2027** (Travis County Pre-Trial Docket & Trial Setting) | Pre-trial evidentiary motions on surveillance video, gang-rivalry filings, and trial date |
 | **Georgetown "The District" $400M Fraud** | `/local/greater-texas/georgetown-the-district-real-estate-fraud-aftermath` | **LIVE** (Nov 25, 2026) | **Dec 2026 – Q1 2027** (Post-Trial Motions & Asset Forfeiture Hearings) | Collection status, receivership distributions, and parallel SEC/criminal updates |
 | **Daniel Perry Murder Conviction Pardon Appeal** | `/blog/daniel-perry-pardon-appeal-texas-court-criminal-appeals` | **LIVE** (Dec 10, 2026) | **2027 Civil Court Filings** | State criminal docket closed (CCA denial + Oct 2026 deadly conduct acquittal); track civil wrongful-death filings |
+| **Robert Kingham / Austin Community Court $212K ProCard Scandal** | `/local/austin/robert-kingham-austin-community-court-credit-card-scandal` | **LIVE** (Dec 28, 2026) | **Q1 2027 (APD Criminal Probe & 4-Year Forensic Audit)** | Track APD charging decisions, City Auditor forensic findings, and restitution/civil recovery |
 
 ---
 
@@ -60,8 +61,8 @@
 
 | # | Investigation / Headline Angle | Suggested Slug | Status | Next Research / Milestone | Technical & Legal Focus |
 |---|---|---|---|---|---|
-| 1 | **Incorporation by Reference and Opt-Out Defaulting: How Stripe's Services Agreement Legally Stacks API Surcharges Above 2.9%** | `/local/us-news/stripe-services-agreement-api-surcharge-stacking` | **NOT STARTED** | **Check Stripe SSA Updates / Pricing Docs** | SSA §§ 7 & 11.8 clickwrap dynamic pricing, auto-provisioned add-ons (Billing, Tax, Radar, BNPL), and +0.5% manual-entry flags |
-| 2 | **B2B Commercial Carve-Outs vs. FTC Drip-Pricing Rules: Why Payment Processors Are Exempt from Junk-Fee Enforcement** | `/local/us-news/stripe-b2b-drip-pricing-ftc-junk-fee-carve-out` | **NOT STARTED** | **Check FTC Rulemaking & UCC Case Law** | Consumer junk-fee rules vs. UCC B2B doctrine; `application_fee_amount` markups and net settlement deductions |
+| 1 | **Incorporation by Reference and Opt-Out Defaulting: How Stripe's Services Agreement Legally Stacks API Surcharges Above 2.9%** | `/local/us-news/stripe-services-agreement-api-surcharge-stacking` | **LIVE** (Dec 28, 2026) | **Check Stripe SSA Updates / Pricing Docs** | SSA §§ 7 & 11.8 clickwrap dynamic pricing, auto-provisioned add-ons (Billing, Tax, Radar, BNPL), and +0.5% manual-entry flags |
+| 2 | **B2B Commercial Carve-Outs vs. FTC Drip-Pricing Rules: Why Payment Processors Are Exempt from Junk-Fee Enforcement** | `/local/us-news/stripe-b2b-drip-pricing-ftc-junk-fee-carve-out` | **NOT STARTED (Next Up)** | **Check FTC Rulemaking & UCC Case Law** | Consumer junk-fee rules vs. UCC B2B doctrine; `application_fee_amount` markups and net settlement deductions |
 | 3 | **Synthetic Tax Collection: How Automated Tax-Calculation APIs Extract Basis Points on Zero-Liability B2B Invoices** | `/local/us-news/stripe-tax-api-zero-liability-basis-points` | **NOT STARTED** | **Check Stripe Tax Pricing & Nexus Docs** | Per-transaction tax-engine fees (0.5%) extracted even when nexus thresholds aren't met or tax liability is $0.00 |
 | 4 | **The Liability Cap & Arbitration Shield: Inside Stripe's 3-Month Fee Ceiling and Mandatory Dispute Clauses** | `/local/us-news/stripe-liability-cap-arbitration-class-action-waiver` | **NOT STARTED** | **Check SSA §§ 8 & 11.4 / AAA Filings** | 3-month fee cap (or $500 ceiling) and mandatory binding arbitration / class-action waiver mechanics |
 
@@ -80,7 +81,22 @@
 
 ---
 
-## 7. .org Content Pipeline Workflow
+## 7. Public-Sector Procurement, ProCard & Integrity Audits (Austin, TX & Federal)
+
+| Investigation / Audit | Suggested Slug | Current Status | Next Research / Docket Date | Primary Sources & Key Figures |
+|---|---|---|---|---|
+| **Austin City Auditor FY26 Integrity Sweep & 9 Open Probes** | `/local/austin/austin-city-auditor-fy2026-integrity-investigations` | **NOT STARTED (Next Up)** | **Q1 2027 (Audit & Finance Committee Briefings & `data.austintexas.gov` ProCard Releases)** | 342 allegations, 13 completed probes, 9 open across 6 depts; Austin Energy `$980K` fictitious vendors (Mark & Ambrosia Ybarra), `$27.6K` landscaping, `$10K` utility tampering, `$37.3K` fleet / `$12K` OT, dual full-time jobs, Aviation blimp rides |
+| **Austin Open Data ProCard Split-Purchase Analysis** | `/local/austin/austin-open-data-procard-split-purchase-audit` | **NOT STARTED** | **Monthly (`data.austintexas.gov` 17,000+ records since Oct 2026)** | Querying split purchases clustered below the `$3,000` review threshold following the Dec 11 ProCard freeze |
+| **Travis County Tax Office DMV Registration Scheme** | `/local/austin/travis-county-tax-office-dmv-registration-indictments` | **NOT STARTED** | **2027 Travis County District Court Docket** | 2026 grand jury indictments of 2 former tax office employees + outside coordinator for unlawful Texas DMV registrations, plates & titles |
+| **Former Texas Lottery Commission Abuse Indictments** | `/local/austin/texas-lottery-commission-abuse-indictments-2026` | **NOT STARTED** | **2027 Travis County DA Pretrial Docket** | Aug 2026 Travis County DA indictments against former Texas Lottery Commission & former executive director for abuse of official capacity |
+| **Houston Public Works P-Card Tool Resale Probe (`$346.5K`)** | `/local/houston/houston-public-works-pcard-tool-resale-probe` | **NOT STARTED** | **Q1 2027 (Criminal / Internal Probe & `$613M` Procurement Review)** | 190 purchases of identical Milwaukee drill sets at Home Depot/Lowe's resold online; `$613M` non-compliant city purchases (KPRC 2) |
+| **Fort Lauderdale `$63M` Municipal P-Card Audit** | `/local/us-news/fort-lauderdale-municipal-pcard-audit-suspensions` | **NOT STARTED** | **Check Fort Lauderdale City Auditor Follow-Up Reports** | 3 managers suspended over `$10.25K` hockey tickets/suites, `$180K` unapproved vehicle mods, `$3.1K` travel gifts, `$20K` unreported card fraud |
+| **Maryland SDAT Corporate Card Referral (`$118K`)** | `/local/us-news/maryland-sdat-corporate-card-audit-ag-referral` | **NOT STARTED** | **Check Maryland AG Criminal Division Filings** | 530 charges (`$118K`), 230 lacking receipts (`$41.4K`), Ocean City vacation rentals (`$6.8K`), personal purchases |
+| **Federal GSA & White House Fraud Task Force (`EO 14395`)** | `/local/us-news/federal-gsa-fraud-task-force-13b-everify-sweep` | **NOT STARTED** | **Q1 2027 (EO 14395 Enforcement & E-Verify Compliance Deadlines)** | `$13B+` suspected procurement fraud flagged Aug 2026; Nov 2026 GSA/DHS notices to 1,579 contractors (`$53B` in contracts) over E-Verify |
+
+---
+
+## 8. .org Content Pipeline Workflow
 
 1. **Case Intake:** Pick a `NOT STARTED` case or an active case with an upcoming **Next Research / Docket Date**.
 2. **Document Extraction:** Pull docket number, presiding judge, defense counsel, prosecuting agency, and indictment counts.
