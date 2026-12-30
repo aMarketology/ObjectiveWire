@@ -9,7 +9,7 @@ const ARTICLE_URL = `https://www.objectivewire.com${SLUG}`;
 const OG_IMAGE = '/thumbnails/ufc-one-championship-january-2027-schedule-one-fight-night-51.jpg';
 
 export const metadata: Metadata = {
-  title: 'ONE Championship January 2027 Preview: ONE Fight Night 51 on Prime Video, Weekly ONE Friday Fights, and Four World Title Bouts',
+  title: 'ONE Championship Jan. 2027: ONE Fight Night 51 Card',
   description:
     'ONE Championship kicks off 2027 with four World Title fights across Tokyo and Bangkok’s Lumpinee Stadium. Preview ONE Fight Night 51 on Prime Video (Ben Tynan vs. Marlon Godoy) and the weekly ONE Friday Fights cards.',
   keywords: [
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: ARTICLE_URL },
   openGraph: {
-    title: 'ONE Championship January 2027 Preview: ONE Fight Night 51 on Prime Video, Weekly ONE Friday Fights, and Four World Title Bouts',
+    title: 'ONE Championship Jan. 2027: ONE Fight Night 51 Card',
     description:
       'ONE Championship kicks off 2027 with four World Title fights across Tokyo and Bangkok’s Lumpinee Stadium. Preview ONE Fight Night 51 on Prime Video (Ben Tynan vs. Marlon Godoy) and the weekly ONE Friday Fights cards.',
     type: 'article',

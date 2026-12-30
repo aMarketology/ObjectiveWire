@@ -10,7 +10,7 @@ const ARTICLE_URL = `https://www.objectivewire.com${SLUG}`;
 const OG_IMAGE = '/thumbnails/premier-league-january-2027-transfer-window-preview-rules-targets.jpg';
 
 export const metadata: Metadata = {
-  title: 'Premier League January 2027 Transfer Window Preview: Dates, New Financial Rules, and Every Big Club’s Top Targets',
+  title: 'Premier League Jan. 2027 Transfer Window & Top Targets',
   description:
     'The Premier League January 2027 transfer window opens January 1 under new Squad Cost Ratio rules. Explore the deadline, Manchester City’s looming appeal, and top targets for Arsenal, Man Utd, Liverpool, and more.',
   keywords: [
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: ARTICLE_URL },
   openGraph: {
-    title: 'Premier League January 2027 Transfer Window Preview: Dates, New Financial Rules, and Every Big Club’s Top Targets',
+    title: 'Premier League Jan. 2027 Transfer Window & Top Targets',
     description:
       'The Premier League January 2027 transfer window opens January 1 under new Squad Cost Ratio rules. Explore the deadline, Manchester City’s looming appeal, and top targets for Arsenal, Man Utd, Liverpool, and more.',
     type: 'article',

@@ -10,7 +10,7 @@ const ARTICLE_URL = `https://www.objectivewire.com${SLUG}`;
 const OG_IMAGE = '/thumbnails/creator-beast-games-season-3-drama-betrayals-eliminations-recap.jpg';
 
 export const metadata: Metadata = {
-  title: 'Beast Games Season 3 Recap: Every Major Betrayal, Elimination, and Comeback Twist Through Episode 5',
+  title: 'Beast Games Season 3: Betrayals & Eliminations Recap',
   description:
     'From a $500,000 team betrayal to a 10-player Elimination City comeback, here is a full breakdown of the drama and eliminations in Beast Games Season 3—and what to expect in Episodes 6–10.',
   keywords: [
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: ARTICLE_URL },
   openGraph: {
-    title: 'Beast Games Season 3 Recap: Every Major Betrayal, Elimination, and Comeback Twist Through Episode 5',
+    title: 'Beast Games Season 3: Betrayals & Eliminations Recap',
     description:
       'From a $500,000 team betrayal to a 10-player Elimination City comeback, here is a full breakdown of the drama and eliminations in Beast Games Season 3—and what to expect in Episodes 6–10.',
     type: 'article',

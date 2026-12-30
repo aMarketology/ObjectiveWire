@@ -10,7 +10,7 @@ const ARTICLE_URL = `https://www.objectivewire.com${SLUG}`;
 const OG_IMAGE = '/thumbnails/mls-2026-mls-cup-final-recap-vancouver-whitecaps-new-england-revolution.jpg';
 
 export const metadata: Metadata = {
-  title: '2026 MLS Cup Final Recap & Postseason Wrap: Vancouver Whitecaps Capture First-Ever Title in 1-0 Win Over New England',
+  title: '2026 MLS Cup Final Recap: Whitecaps 1-0 Revolution',
   description:
     'Vancouver Whitecaps FC defeated the New England Revolution 1-0 on December 18, 2026, to win their first MLS Cup title. Read the full final recap, Mathías Laborda’s MVP heroics, and a complete 2026 postseason wrap.',
   keywords: [
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: ARTICLE_URL },
   openGraph: {
-    title: '2026 MLS Cup Final Recap & Postseason Wrap: Vancouver Whitecaps Capture First-Ever Title in 1-0 Win Over New England',
+    title: '2026 MLS Cup Final Recap: Whitecaps 1-0 Revolution',
     description:
       'Vancouver Whitecaps FC defeated the New England Revolution 1-0 on December 18, 2026, to win their first MLS Cup title. Read the full final recap, Mathías Laborda’s MVP heroics, and a complete 2026 postseason wrap.',
     type: 'article',

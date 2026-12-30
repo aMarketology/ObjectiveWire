@@ -10,7 +10,7 @@ const ARTICLE_URL = `https://www.objectivewire.com${SLUG}`;
 const OG_IMAGE = '/thumbnails/cars-2027-ces-las-vegas-tokyo-auto-salon-preview-gr-gt-gv60-magma.jpg';
 
 export const metadata: Metadata = {
-  title: '2027 CES Las Vegas & Tokyo Auto Salon Preview: Robotaxis, Toyota’s GR Lineup, and the 2027 Genesis GV60 Magma',
+  title: '2027 CES Las Vegas & Tokyo Auto Salon Preview Guide',
   description:
     'January 2027 kicks off with CES Las Vegas (Jan. 6–9) and Tokyo Auto Salon (Jan. 15–17). Preview the biggest mobility tech, Toyota’s GR Celica Rally1 and 2027 GR GT, plus the $69,950 Genesis GV60 Magma.',
   keywords: [
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: ARTICLE_URL },
   openGraph: {
-    title: '2027 CES Las Vegas & Tokyo Auto Salon Preview: Robotaxis, Toyota’s GR Lineup, and the 2027 Genesis GV60 Magma',
+    title: '2027 CES Las Vegas & Tokyo Auto Salon Preview Guide',
     description:
       'January 2027 kicks off with CES Las Vegas (Jan. 6–9) and Tokyo Auto Salon (Jan. 15–17). Preview the biggest mobility tech, Toyota’s GR Celica Rally1 and 2027 GR GT, plus the $69,950 Genesis GV60 Magma.',
     type: 'article',

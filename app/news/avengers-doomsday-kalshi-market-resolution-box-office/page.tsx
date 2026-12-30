@@ -10,7 +10,7 @@ const ARTICLE_URL = `https://www.objectivewire.com${SLUG}`;
 const OG_IMAGE = '/thumbnails/news-avengers-doomsday-kalshi-market-resolution-box-office.jpg';
 
 export const metadata: Metadata = {
-  title: 'Avengers: Doomsday Prediction Market Resolution: Final Kalshi Cast & Rotten Tomatoes Payouts and Latest Box Office Totals',
+  title: 'Avengers: Doomsday Kalshi Payouts & $1.59B Box Office',
   description:
     'After nearly $50M in Kalshi volume, Avengers: Doomsday’s Rotten Tomatoes (kxrt-ave) and Cast (kxroleinproductiondoomsday) markets have officially settled. Here are the final resolutions and latest box office totals.',
   keywords: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: ARTICLE_URL },
   openGraph: {
-    title: 'Avengers: Doomsday Prediction Market Resolution: Final Kalshi Cast & Rotten Tomatoes Payouts and Latest Box Office Totals',
+    title: 'Avengers: Doomsday Kalshi Payouts & $1.59B Box Office',
     description:
       'After nearly $50M in Kalshi volume, Avengers: Doomsday’s Rotten Tomatoes (kxrt-ave) and Cast (kxroleinproductiondoomsday) markets have officially settled. Here are the final resolutions and latest box office totals.',
     type: 'article',
@@ -142,7 +142,7 @@ export default function AvengersDoomsdayKalshiResolutionBoxOfficePage() {
           {
             type: 'link',
             title: 'Kalshi: Avengers: Doomsday Cast Odds & Resolutions (kxroleinproductiondoomsday)',
-            url: 'https://kalshi.com/markets/kxroleinproductiondoomsday/kxroleinproductiondoomsday/kxroleinproductiondoomsday',
+            url: 'https://kalshi.com/markets/kxroleinproductiondoomsday/who-will-be-playing-what-in-avengers-doomsday/kxroleinproductiondoomsday',
             source: 'Kalshi',
           },
           {
@@ -246,7 +246,7 @@ export default function AvengersDoomsdayKalshiResolutionBoxOfficePage() {
           </li>
           <li>
             Kalshi:{' '}
-            <a href="https://kalshi.com/markets/kxroleinproductiondoomsday/kxroleinproductiondoomsday/kxroleinproductiondoomsday" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+            <a href="https://kalshi.com/markets/kxroleinproductiondoomsday/who-will-be-playing-what-in-avengers-doomsday/kxroleinproductiondoomsday" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
               Avengers: Doomsday Cast Odds &amp; Resolutions (kxroleinproductiondoomsday)
             </a>
           </li>

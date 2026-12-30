@@ -11,7 +11,7 @@ const ARTICLE_URL = `https://www.objectivewire.com${SLUG}`;
 const OG_IMAGE = '/thumbnails/creator-beast-games-season-3-episode-6-7-release-time-top-22-standings.jpg';
 
 export const metadata: Metadata = {
-  title: 'Beast Games Season 3 Episodes 6 & 7 Preview: Release Time, Stakes, and Full Top 22 Standings Ahead of Dec. 30 Drop',
+  title: 'Beast Games Season 3 Ep. 6 & 7 Time & Top 22 Standings',
   description:
     'Beast Games: World Champions returns to Prime Video on Wednesday, December 30, 2026, with Episodes 6 and 7. Check the exact release time, remaining Top 22 standings, and the road to the $5 million finale.',
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: ARTICLE_URL },
   openGraph: {
-    title: 'Beast Games Season 3 Episodes 6 & 7 Preview: Release Time, Stakes, and Full Top 22 Standings Ahead of Dec. 30 Drop',
+    title: 'Beast Games Season 3 Ep. 6 & 7 Time & Top 22 Standings',
     description:
       'Beast Games: World Champions returns to Prime Video on Wednesday, December 30, 2026, with Episodes 6 and 7. Check the exact release time, remaining Top 22 standings, and the road to the $5 million finale.',
     type: 'article',
